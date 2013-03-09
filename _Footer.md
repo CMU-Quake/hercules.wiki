@@ -1,1 +1,1 @@
-Pedro paramo
+When using Hercules make sure you comply with the software license and 
