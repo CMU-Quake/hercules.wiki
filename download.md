@@ -7,13 +7,13 @@ There are several ways to download Hercules from the CMU-Quake GitHub repository
 3. Get a local copy of your repository. If you are downloading the code from a terminal, simply type:
 
   ```
-  > git clone git@github.com:CMU-Quake/hercules.git
+> git clone git@github.com:CMU-Quake/hercules.git
   ```
  
   If everything goes right, you should see something similar to the following output:
   
-  ```
-  Cloning into 'hercules'...
+  ```bash
+Cloning into 'hercules'...
 remote: Counting objects: 162, done.
 remote: Compressing objects: 100% (136/136), done.
 remote: Total 162 (delta 15), reused 162 (delta 15)
@@ -23,9 +23,11 @@ Resolving deltas: 100% (15/15), done.
   
   And you should now have a copy of hercules in the local directory from which you cloned the code.
   
-  ```
-  > ls -lat | grep hercules
+  ```bash
+> ls -lat | grep hercules
 drwxr-xr-x  9  userid groupid  4.0K  Month D  hh:mm  hercules
   ```
 
-Now, you can work with your local copy. Depending on your membership you may be able to push changes back to the GitHub repository or not.
+Congratulations! Now you can work on your local copy, make modifications, compile and run Hercules. 
+
+**Note:** Depending on your membership you may be able to push changes back to the GitHub repository or not.
