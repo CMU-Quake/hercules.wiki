@@ -10,6 +10,8 @@ Hercules has been thoroughly verified in multiple large-scale simulations in reg
 
 We have also shown that Hercules scales linearly with the number of elements and/or CPU cores (Tu et al., 2006; Taborda et al., 2010). For instance, the image below shows the results of a scalability analysis done for Hercules (Taborda et al., 2010). In particular, the figure shows weak and strong scalability curves for a set of experiments done at the National Institute for Computational Sciences (NICS) with different components and variations in the code. Hercules exhibits an almost perfect scalability behavior.
 
+![](images/ch-scalability.jpg)
+
 <p align="center">
 <img src="images/ch-scalability.jpg" width="400" align="center">
 </p>
