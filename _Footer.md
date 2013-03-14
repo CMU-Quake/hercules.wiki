@@ -1,1 +1,1 @@
-When using Hercules make sure you comply with the software license and 
+Use of Hercules or any of its components must be properly acknowledged and in compliance with the software license.
