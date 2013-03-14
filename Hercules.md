@@ -8,11 +8,7 @@ In its current version, Hercules is a finite-element (FE) parallel code that use
 Figure 1.  Excerpt of a verification study comparing three simulation sets for the ShakeOut simulation. Results using Hercules are shown at the top. The middle and bottom figures show equivalent results obtained using two finite-differences codes (after Bielak et al., 2010). 
 -->
 
-Hercules has been thoroughly verified in multiple large-scale simulations in regional basins under realistic conditions, with strong heterogeneities and complex seismic faulting (e.g., Taborda et al., 2006a,b, 2009; Chaljub et al., 2010; Bielak et al., 2010). The image above 
-
-<!--
-Figure 1 shows results obtained during a verification study (up to 0.5 Hz) in which three different simulation sets were compared for the same input parameters of the ShakeOut simulation. The two other codes used for this study utilized a finite difference (FD) approach to modeling anelastic wave propagation problems.  Bielak et al. (2010) concluded that Hercules and the two other FD codes were sufficiently robust and reliable tools for complementary and independent ground motion modeling.
--->
+Hercules has been thoroughly verified in multiple large-scale simulations in regional basins under realistic conditions, with strong heterogeneities and complex seismic faulting (e.g., Taborda et al., 2006a,b, 2009; Chaljub et al., 2010; Bielak et al., 2010). The image above shows results obtained during a verification study (up to 0.5 Hz) in which three different simulation sets were compared for the same input parameters of the ShakeOut simulation. The two other codes used for this study utilized a finite difference (FD) approach to modeling anelastic wave propagation problems.  Bielak et al. (2010) concluded that Hercules and the two other FD codes were sufficiently robust and reliable tools for complementary and independent ground motion modeling.
 
 We have also shown that Hercules scales linearly with the number of elements and/or CPU cores (Tu et al., 2006; Taborda et al., 2010).  
 
