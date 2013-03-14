@@ -3,7 +3,7 @@ Hercules is a simulation software for anelastic wave propagation in highly heter
 In its current version, Hercules is a finite-element (FE) parallel code that uses tri-linear elements and relies on an octree-based approach to mesh generation and memory management. The code uses a displacement-based memory-efficient method to model attenuation in the bulk due to internal friction in the material, called the BKT model (Bielak et al., 2011); and a plane-wave approximation of the absorbing boundary condition (Lysmer and Kuhlemeyer, 1969) to limit the occurrence of spurious wave reflections at the boundaries of the computational domain. The traction-free boundary conditions at the free-surface are natural in FE, thus no special treatment is required (Bao et al., 1998). Earthquake, double-couple forces used to represent the source are introduced through equivalent time-dependent forces at the nodes of the elements cut by the fault. 
 
 <p align="center">
-<img src="images/so-verification.jpg" width="350" align="center">
+<img src="images/so-verification.jpg" width="400" align="center">
 </p>
 
 <!--
