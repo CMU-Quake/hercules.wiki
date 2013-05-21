@@ -1,4 +1,5 @@
 - [[Home]]
 - [[Hercules]]
 - [[Download]]
+- [[Compiling]]
 - [[Running]]
