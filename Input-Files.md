@@ -4,7 +4,7 @@ The following sections provide examples of the basic input files used for runnin
 
 This is the main input file necessary to run the program. It contains information that point to the various input and output directories and files. Here, we assume this file is in the `inputfiles/` subdirectory in the running directory from where the code is being executed.
 
-```
+```bash
 # --------------------------------------------------------
 # Some Basic IO Files
 # --------------------------------------------------------
