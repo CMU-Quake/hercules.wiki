@@ -24,10 +24,55 @@ which cleans all the libraries and temp files (\*.o,\*~) but preserves the execu
 
 which cleans all the libraries, temp files, and the executables (target) files as well.
 
-### <span style="color: #CC0033">Warning!</span> ###
+### Warning! ###
 
 When compiling, the command `make` will call the `Makefile` script that contains the compiling sequence. This file, in turn, will call two additional configuration files, `common.mk` and `system.mk`.  As a general rule, **do not change these files**. If you need to add a new system configuration to `system.mk`, consult first with the code administrator. If you need to change anything else in these files, use the `user.mk` file instead, as explained below.
 
 ## Compiling using _user.mk_ (preferred option) ##
 
-The above "out of the box" compilation procedure, however, will most probably not work in all systems.  The user will then need to use a configuration file to set up his/her options and either define a system configuration or use one of the pre-configured systems.
+The above "out of the box" compilation procedure, however, will most probably not work in all systems just like that.  The user will then need to use a configuration file to set up his/her options, and either define a system configuration or use one of the pre-configured systems. For this purpose, both the `Makefile` and the `system.mk` files have an `-include` flag that invoques a user define file called `user.mk`, where the user can override and/or define specific compilation flags and definitions. The following is a standard `usr.mk` file.
+
+```bash
+
+# System definition
+# -----------------
+
+SYSTEM = XT5
+
+# Main compilation setup
+# ----------------------
+
+CFLAGS += -fastsse -O3
+#CFLAGS += -g -O0 -DDEBUG
+
+# Compilation flags
+# -----------------
+
+# CVM and IO related:
+
+IO_CFLAGS = -DUSECVMDB -DSCEC -DPROCPERNODE=4000 -DNO_OUTPUT
+IO_CPPFLAGS = -DUSECVMDB -DSCEC -DPROCPERNODE=4000 -DNO_OUTPUT
+
+# Earthquake related
+
+SOLVE_CFLAGS = -DHALFSPACE -DBOUNDARY
+SOLVE_CPPFLAGS = -DHALFSPACE -DBOUNDARY
+```
+
+## Predefined systems ##
+
+The `system.mk` file has various predefined systems that have been used in the past or are currently being used.  They two most commonly employed today are the following, provided here as 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
