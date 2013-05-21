@@ -61,7 +61,7 @@ SOLVE_CPPFLAGS = -DHALFSPACE -DBOUNDARY
 
 ## Predefined systems ##
 
-The `system.mk` file has various predefined systems that have been used in the past or are currently being used.  They two most commonly employed today, provided here only for reference, are:
+The `system.mk` file has various predefined systems that have been used in the past or are currently being used.  They two most commonly employed today, provided here only for reference, are, first, for a Mac:
 
 ```bash
 ifeq ($(SYSTEM), MACBOOK)
@@ -76,7 +76,7 @@ ifeq ($(SYSTEM), MACBOOK)
 endif
 ```
 
-and
+and, second, for a Cray supercomputer like Kraken or Blue Waters:
 
 ```bash
 ifeq ($(SYSTEM), XT5)
@@ -92,7 +92,19 @@ ifeq ($(SYSTEM), XT5)
 endif
 ```
 
+## Special noted ##
 
+### Blue Waters ###
+
+To compile in Blue Waters at NCSA, use the PGI programing environment.  Change from Cray to PGI following:
+
+```bash
+> module unload PrgEnv-cray
+> module lad PrgEnv-pgi
+> make clean
+> make
+```
+```
 
 
 
