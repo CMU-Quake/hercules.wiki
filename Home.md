@@ -2,6 +2,5 @@ Welcome to the Git Wiki for [[Hercules|Hercules]], the finite-element octree-bas
 
 * [[Hercules]]
 * [[Download]]
-* [[Compiling]]
 * [[Running]]
 
