@@ -28,7 +28,7 @@ aprun -B psolve <input file>
 
 now, successfully running the program also requires to set up correctly the input file and a companion set of files and output directories.  
 
-The characteristics of the files may vary depending on the options given in the main input file provided in the command line. The main input file is traditionally called: `parameters.in`. A sample of the `parameters.in` is available [[Input-Files]] page.
+The characteristics of the files may vary depending on the options given in the main input file provided in the command line. The main input file is traditionally called: `parameters.in`. A sample of the `parameters.in` is available [[Input Files]] page.
 
 The following set up of files is the most commonly used. The running directory should have a copy of psolve and two main subdirectories, like this
 
