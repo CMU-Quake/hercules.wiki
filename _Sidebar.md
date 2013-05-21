@@ -1,6 +1,4 @@
-- Home
-- Hercules
-- Download
-- Compiling
-- References
-- Collaborators
+- [[Home]]
+- [[Hercules]]
+- [[Download]]
+- [[Running]]
