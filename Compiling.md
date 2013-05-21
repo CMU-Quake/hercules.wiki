@@ -65,14 +65,14 @@ The `system.mk` file has various predefined systems that have been used in the p
 
 ```bash
 ifeq ($(SYSTEM), MACBOOK)
-  MPI_DIR      = /usr/
-        MPI_INCLUDE  = $(MPI_DIR)/include/openmpi/ompi/mpi/cxx
-        CC           = $(MPI_DIR)/bin/mpicc
-        CXX          = $(MPI_DIR)/bin/mpicxx
-        LD           = $(MPI_DIR)/bin/mpicxx
-        CXXFLAGS    += -DMPICH_IGNORE_CXX_SEEK
-        CFLAGS      += -Wall
-        CPPFLAGS    += -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64
+    MP  I_DIR      = /usr/
+    MPI_INCLUDE  = $(MPI_DIR)/include/openmpi/ompi/mpi/cxx
+    CC           = $(MPI_DIR)/bin/mpicc
+    CXX          = $(MPI_DIR)/bin/mpicxx
+    LD           = $(MPI_DIR)/bin/mpicxx
+    CXXFLAGS    += -DMPICH_IGNORE_CXX_SEEK
+    CFLAGS      += -Wall
+    CPPFLAGS    += -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64
 endif
 ```
 
@@ -80,16 +80,15 @@ and
 
 ```bash
 ifeq ($(SYSTEM), XT5)
-        CC      = cc
-        CXX     = CC
-        LD      = CC
-        CFLAGS  += -DBIGBEN 
-        LDFLAGS += 
-        ifdef IOBUF_INC
-            CPPFLAGS += -I${IOBUF_INC}
-        endif        
-        CPPFLAGS    += -D_USE_FILE_OFFSET64 -D_FILE_OFFSET_BITS=64 -D_USE_LARGEFILE64       
-        
+    CC      = cc
+    CXX         = CC
+    LD            = CC
+    CFLAGS       += -DBIGBEN 
+    LDFLAGS      += 
+    ifdef IOBUF_INC
+        CPPFLAGS += -I${IOBUF_INC}
+    endif        
+    CPPFLAGS     += -D_USE_FILE_OFFSET64 -D_FILE_OFFSET_BITS=64 -D_USE_LARGEFILE64
 endif
 ```
 
