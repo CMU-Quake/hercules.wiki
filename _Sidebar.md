@@ -3,3 +3,8 @@
 - [[Download]]
 - [[Compiling]]
 - [[Running]]
+
+-----
+
+- [[License]]
+- [[References]]
