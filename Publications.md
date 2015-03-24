@@ -1,0 +1,1 @@
+When using Hercules, please acknowledge the code using the following references.
