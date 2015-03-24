@@ -1,12 +1,12 @@
-When using Hercules, please acknowledge the code using the following references.
+When using Hercules, please acknowledge the code using the following references as indicated.
 
-**Cite Always:**
+**Always Cite:**
 
 Tu, T., H. Yu, L. Ramírez-Guzmán, J. Bielak, O. Ghattas, K.L. Ma, D.R. O'Hallaron (2006). From Mesh Generation to Scientific Visualization: An End-to-End Approach to Parallel Supercomputing. In _SC'06: Proc. of the 2006 ACM/IEEE Int. Conf. for High Performance Computing, Networking, Storage and Analysis_, IEEE Computer Society, November, Tampa, FL, 15 pp, doi: [10.1109/SC.2006.32](http://dx.doi.org/10.1109/SC.2006.32).
 
 Taborda, R., J. López, H. Karaoglu, J. Urbanic, J. Bielak (2010). Speeding Up Finite Element Wave Propagation for Large-Scale Earthquake Simulations, Carnegie Mellon University, Parallel Data Lab, Technical Report No. [CMU-PDL-10-109](http://www.pdl.cmu.edu/PDL-FTP/AstroDISC/CMU-PDL-10-109.pdf).
 
-**Cite Depending on the Context**
+**Cite Depending on the Context:**
 
 _Software Design and Architecture:_
 
