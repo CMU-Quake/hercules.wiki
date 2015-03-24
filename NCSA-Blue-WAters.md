@@ -23,4 +23,28 @@ This is probably the key aspect to compiling the code successfully on Blue Water
 > touch user.mk
 > emacs user.mk
 ```
-and insert the following in that file
+and insert the following text in that file
+
+```bash
+SYSTEM = XT5
+
+CPPFLAGS += -DUSE_IOBUF=1
+IOBUF_INC=/opt/cray/iobuf/default/lib/iobuf.o
+
+ifdef IOBUF_INC
+CPPFLAGS += -I{IOBUF_INC}
+endif
+
+CFLAGS += -O3
+CPPFLAGS += -DUSE_IOBUF=1
+
+# I/O
+# definining the SCEC macro prevents CVM database replication
+
+IO_CPPFLAGS = -DUSECVMDB -DSCEC -DPROCPERNODE=4000 -DNO_OUTPUT
+IO_CFLAGS = -DUSECVMDB -DSCEC -DPROCPERNODE=4000 -DNO_OUTPUT
+
+# Earthquake related
+SOLVE_CFLAGS = -DHALFSPACE -DBOUNDARY
+SOLVE_CPPFLAGS = -DHALFSPACE -DBOUNDARY
+```
