@@ -183,7 +183,10 @@ date
 ```
 
 We typically save the above script with the names `run.sh` or `run.pbs`.
-Once you have this, you send the run with the queue command
+
+**Step 7: Running**
+
+Once you have all of the above under control, you can send the run with the simple queue command
 
 ```
 > qsub run.pbs
