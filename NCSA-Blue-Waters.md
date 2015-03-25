@@ -108,3 +108,76 @@ The above instructions copy an existing etree at a temporary location into the `
 
 **Step 6: Preparing for a Run --- Preparing the runscript**
 
+The next step is preparing the run shell script. Here is an example that will serve most purposes for Blue Waters and for other similar systems. The run here is configured to use 10 nodes, with 32 cores per node, for a total of cores equal 320, using the XE partition of Blue Waters. The request is for 1 hour and 30 minutes. Emails are sent when the run starts and ends/fails. The run is identified with "myRunName".  These are all things the user will need to define for each particular case. Pay particular attention to the fact that the total number of cores needs to be given when calling `aprun`.
+
+```bash
+#!/bin/bash -l
+#PBS -l nodes=10:ppn=32:xe
+#PBS -l walltime=01:30:00 
+#PBS -N myRunName
+#PBS -j oe
+#PBS -M myemail@my.institution.edu
+#PBS -m abe
+
+echo
+cd $PBS_O_WORKDIR
+date
+echo
+
+# --------------------------------------------------------------------
+# Flags especific to Cray Systems
+# --------------------------------------------------------------------
+
+MPICH_PTL_UNEX_EVENTS=480000
+export MPICH_PTL_UNEX_EVENTS
+ulimit -c unlimited
+
+# --------------------------------------------------------------------
+# IOBUF parameters
+# --------------------------------------------------------------------
+
+module load iobuf
+
+export IOBUF_PARAMS="*slip*.in:count=160:shared,*force_process*.*:size=1M:count=160:prefetch=0:shared,*.e:size=1G:count=160:prefetch=0:shared,*station.*:size=1M:count=160:prefetch=0:shared,planedisplacement*:size=1M:count=160:shared,*stat-*:size=1M:count=4:prefetch=0:shared"
+
+# -------------------------------------------------------------------
+# Run Parameters
+# -------------------------------------------------------------------
+
+PSOLVE=psolve
+MY_JOB_DIR=/path/to/my/job/dir
+
+# -------------------------------------------------------------------
+# print PBS parameters for logging purpose
+# -------------------------------------------------------------------
+
+echo "Initial dir ..."
+pwd
+echo
+echo "Changing to PBS_O_WORKDIR ..."
+cd ${PBS_O_WORKDIR}
+pwd  
+echo "The code running is ..."
+echo ${PSOLVE}
+echo
+
+# -------------------------------------------------------------------
+# print some of the simulation parameters from numerical.in
+# -------------------------------------------------------------------
+
+grep -i = inputfiles/parameters.in | grep -v '#'
+
+# -------------------------------------------------------------------
+# run psolve
+# -------------------------------------------------------------------
+
+echo
+echo THE RUN...
+echo
+
+aprun -n 320 ${PSOLVE} ${MY_JOB_DIR}/inputfiles/parameters.in
+
+# EOF
+
+date
+```
