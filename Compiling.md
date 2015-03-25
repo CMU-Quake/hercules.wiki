@@ -92,26 +92,3 @@ ifeq ($(SYSTEM), XT5)
 endif
 ```
 
-## Special notes ##
-
-### Blue Waters ###
-
-To compile in Blue Waters at NCSA, copy the `user.mk` file above and use the PGI programing environment.  Change from Cray to PGI following:
-
-```bash
-> module unload PrgEnv-cray
-> module lad PrgEnv-pgi
-> make clean
-> make
-```
-
-
-
-
-
-
-
-
-
-
-
