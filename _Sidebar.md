@@ -3,7 +3,7 @@
 - [[Download]]
 - [[Compiling]]
 - [[Running]]
-    - [[NCSA Blue WAters]]
+    - [[NCSA Blue Waters]]
     - [[OLCF Titan]]
 
 -----
