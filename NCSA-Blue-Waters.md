@@ -181,3 +181,10 @@ aprun -n 320 ${PSOLVE} ${MY_JOB_DIR}/inputfiles/parameters.in
 
 date
 ```
+
+We typically save the above script with the names `run.sh` or `run.pbs`.
+Once you have this, you send the run with the queue command
+
+```
+> qsub run.pbs
+```
