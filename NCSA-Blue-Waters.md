@@ -48,3 +48,50 @@ IO_CFLAGS = -DUSECVMDB -DSCEC -DPROCPERNODE=4000 -DNO_OUTPUT
 SOLVE_CFLAGS = -DHALFSPACE -DBOUNDARY
 SOLVE_CPPFLAGS = -DHALFSPACE -DBOUNDARY
 ```
+
+Alternatively, one can use other compilation flags such as
+
+```
+CFLAGS += -fastsse
+```
+
+This particular flag, however, cannot be used with all compilers. See details in the next section.
+
+**Step 4: Compile**
+
+Blue Waters has different compilation environments.  We have tested Hercules with the default Cray compiler and with both GNU and PGI compilers. Using the `user.mk` shown above one should compile using the GNU environment without problem.  For that you first need to unload the Cray environment and load the GNU environment.
+
+```
+> module swap PrgEnv-cray PrgEnv-gnu
+> module load iobuf
+> make
+```
+
+Note that we also loaded the `iobuf` module to activate IO buffering libraries. If you want to use the `-fastsse` option for additional optimization, then add the flag to the `user.mk` file and compile using PGI compilers
+
+```
+> module unload PrgEnv-cray
+> module load PrgEnv-pgi
+> module load iobuf
+> make
+```
+
+Recall you can see what modules you have active with the `module list` command, and what is available in the system with the `module avail` command.
+
+**Step 5: Preparing for a Run**
+
+You will obviously need all the necessary input files in order to run Hercules. The typical list of files is detailed in the [[Running]] documentation. Here we simply add some additional explanation about preparing your crustal structure database (etree). Etrees are typically large files, so they need to be distributed in the Lustre system for optimal querying performance. For that you need to prepare the file accordingly.
+
+First, go to your scratch and create the directory where you will place your etrees.
+
+``
+> cd ~scratch/
+> mkdir cvmetrees
+``
+
+Now, configure this directory so that all the files in it be distributed among the available OSTs.
+
+``
+> lfs setstripe -s 1g -c 160 cvmetrees
+> lfs gestripe cvmetrees
+``
