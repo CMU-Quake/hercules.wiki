@@ -78,20 +78,33 @@ Note that we also loaded the `iobuf` module to activate IO buffering libraries. 
 
 Recall you can see what modules you have active with the `module list` command, and what is available in the system with the `module avail` command.
 
-**Step 5: Preparing for a Run**
+**Step 5: Preparing for a Run --- Setting up the Etree**
 
 You will obviously need all the necessary input files in order to run Hercules. The typical list of files is detailed in the [[Running]] documentation. Here we simply add some additional explanation about preparing your crustal structure database (etree). Etrees are typically large files, so they need to be distributed in the Lustre system for optimal querying performance. For that you need to prepare the file accordingly.
 
 First, go to your scratch and create the directory where you will place your etrees.
 
-``
+```
 > cd ~scratch/
 > mkdir cvmetrees
-``
+```
 
 Now, configure this directory so that all the files in it be distributed among the available OSTs.
 
-``
+```
 > lfs setstripe -s 1g -c 160 cvmetrees
 > lfs gestripe cvmetrees
-``
+```
+
+The first line prepares the directory to have files distributed among 160 OSTs with stripes of size 1 Gb. The second line is for you to confirm that the operation was correct. Now you can copy any etree from other directory or from NCSA's Nearline into this directory and it will immediately be distributed in the same way.
+
+```
+> cp ~scratch/tmp-etree-location/myetree.e ~scratch/cvmetrees/.
+> cd ~scratch/cvmeetrees
+> lfs getstripe myetree.e
+```
+
+The above instructions copy an existing etree at a temporary location into the `cvmetrees` directory and then lists the file's stripes. This should generate a long list of 160 lines, one for each OST.
+
+**Step 6: Preparing for a Run --- Preparing the runscript**
+
