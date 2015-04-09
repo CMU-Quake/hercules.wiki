@@ -32,7 +32,7 @@ CPPFLAGS += -DUSE_IOBUF=1
 IOBUF_INC=/opt/cray/iobuf/default/lib/iobuf.o
 
 ifdef IOBUF_INC
-CPPFLAGS += -I{IOBUF_INC}
+CPPFLAGS += -I$(IOBUF_INC)
 endif
 
 CFLAGS += -O3
