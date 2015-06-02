@@ -58,7 +58,7 @@ SOLVE_CPPFLAGS = -DHALFSPACE -DBOUNDARY
 IOBUF_INC = ${CRAY_IOBUF_DIR}
 ```
 
-To activate the performance instrumnetation, one can set these compilation flags:
+To activate the performance instrumentation, one can set these compilation flags:
 
 ```
 # Performance related
