@@ -15,7 +15,7 @@ This is the same as documented in the [[Download]] page. Once you are logged-in 
 Then create a local clone of the Hercules repository with the command:
 
   ```
-> git clone git@github.com:CMU-Quake/hercules.git
+> git clone -b gpudev git@github.com:CMU-Quake/hercules.git
   ```
 
 and everything should smoothly (provided your SSH key is correctly setup). Again, the [[Download]] page offers additional details of what you should expect to see upon a successful download.
