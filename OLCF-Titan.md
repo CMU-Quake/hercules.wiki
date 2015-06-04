@@ -58,16 +58,15 @@ SOLVE_CPPFLAGS = -DHALFSPACE -DBOUNDARY
 IOBUF_INC = ${CRAY_IOBUF_DIR}
 ```
 
-To activate the performance instrumentation, one can set these compilation flags:
+Both the Hercules-CPU and Hercules-GPU executables may be instrumented to collect performance statistics (CPU and GPU FLOPS, MPI bytes sent/received), which are saved in the output file stat-perf.txt. However, the CUDA performance instrumentation is currently inoperative on Titan so GPU statistics cannot be collected for Hercules-GPU on that system. To activate performance instrumentation for both executables, one can set these compilation flags in user.mk:
 
 ```
 # Performance related
-# Enable FLOP/COMM/MPI performance tracking
+# Enable FLOP/MPI performance tracking
 ENABLE_PERF = 1
 # Utilize MPICH2 API (enable only if using MPICH2 MPI library)
 PERF_MPI_MPICH2 = 1
 ```
-
 
 **Step 4: Compile**
 
@@ -111,6 +110,83 @@ The above instructions copy an existing etree at a temporary location into the `
 
 **Step 6: Preparing for a Run --- Preparing the runscript**
 
-The next step is preparing the run shell script. Here is an example that will serve most purposes for Titan. The run here is configured to use X nodes, with X cores per node, for a total of cores equal X. The request is for X hour and XX minutes. Emails are sent when the run starts and ends/fails. The run is identified with "myRunName".  These are all things the user will need to define for each particular case. Pay particular attention to the fact that the total number of cores needs to be given when calling `aprun`.
+The next step is preparing the run shell script. Here is an example that will serve most purposes for Titan. The run here is configured to use 64 nodes, with 16 cores and one GPU per node, for a total of 1024 CPU cores and 64 GPUs. The request is for 1 hour and 0 minutes. The run is identified with "myRunName".  These are all things the user will need to define for each particular case. Pay particular attention to the fact that the total number of cores needs to be given when calling `aprun`.
 
-TBD
+```bash
+#!/bin/bash
+#PBS -l nodes=64
+#PBS -l walltime=01:00:00
+#PBS -N myRunMame
+#PBS -j oe
+#PBS -A <your project account>
+
+# Number of cores to use
+NUM_CORES=1024
+PROC_PER_NUMA=8
+AFINITY_FLAG="-j 0"
+#AFINITY_FLAG="-j 1"
+
+# Enable GPU to be shared among all processes on node
+export CRAY_CUDA_PROXY=1
+
+echo
+cd $PBS_O_WORKDIR
+date
+echo
+
+# --------------------------------------------------------------------
+# IOBUF
+# --------------------------------------------------------------------
+
+module load iobuf
+
+export IOBUF_PARAMS="*slip*.in:count=160:shared,*force_process*.*:size=1M:count=160:prefetch=0:shared,*.e:size=1G:co
+unt=160:prefetch=0:shared,*station.*:size=1M:count=160:prefetch=0:shared,planedisplacement*:size=1M:count=160:shared,*stat-*:size=1M:count=4:prefetch=0:shared"
+
+# -------------------------------------------------------------------
+# Run Parameters
+# -------------------------------------------------------------------
+
+PSOLVE=psolve.gpu
+MY_JOB_DIR=/lustre/atlas/scratch/USER/PROJDIR/hercules/run
+
+# -------------------------------------------------------------------
+# print PBS parameters for logging purpose
+# -------------------------------------------------------------------
+
+echo "Initial dir ..."
+pwd
+echo
+echo "Changing to PBS_O_WORKDIR ..."
+cd ${PBS_O_WORKDIR}
+pwd
+echo
+echo "The job parameters are ..."
+echo
+echo "Number of compute nodes: " ${PBS_NUM_NODES}
+echo "Number of cores        : " ${NUM_CORES}
+echo "Processes per NUMA     : " ${PROC_PER_NUMA}
+echo
+echo "The code running is ..."
+echo ${PSOLVE}
+echo
+
+# -------------------------------------------------------------------
+# print some of the simulation parameters from numerical.in
+# -------------------------------------------------------------------
+
+grep -i = inputfiles/parameters.in | grep -v '#'
+
+# -------------------------------------------------------------------
+# run psolve
+# -------------------------------------------------------------------
+
+echo
+echo THE RUN...
+echo
+
+aprun -n ${NUM_CORES} -S ${PROC_PER_NUMA} ${AFINITY_FLAG} ${MY_JOB_DIR}/${PSOLVE} ${MY_JOB_DIR}/inputfiles/parameters.in
+
+# EOF
+
+```
