@@ -18,9 +18,12 @@ Taborda, R., J. López, H. Karaoglu, J. Urbanic, J. Bielak (2010). Speeding Up F
 
 _Attenuation:_
 
-Bielak, J, H. and Karaoglu, R. Taborda (2011). Memory-Efficient Displacement-Based Internal Friction for Wave Propagation Simulation. _Geophysics_ **76**(6): T131-T145, doi: [10.1190/geo2011-0019.1](http://dx.doi.org/10.1190/geo2011-0019.1).
+Bielak, J., H. Karaoglu, R. Taborda (2011). Memory-Efficient Displacement-Based Internal Friction for Wave Propagation Simulation. _Geophysics_ **76**(6): T131-T145, doi: [10.1190/geo2011-0019.1](http://dx.doi.org/10.1190/geo2011-0019.1).
 
 _Verification and Validation:_
+
+Taborda, R., S. Azizzadeh-Roodpish, N. Khoshnevis, and K. Cheng (2016). Evaluation of the Southern California Seismic Velocity Models through Simulation of Recorded Events, _Geophys. J. Int._ **205**(3): 1342-1364, doi: [10.1093/gji/ggw085](http://dx.doi.org/10.1093/gji/ggw085).
+
 
 Taborda, R., J. Bielak (2014). Ground-Motion Simulation and Validation of the 2008 Chino Hills, California, Earthquake using different velocity models. _Bull. Seismol. Soc. Am._ **104**(4): 1876-1898, doi: [10.1785/0120130266](http://dx.doi.org/10.1785/0120130266).
 
