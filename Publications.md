@@ -29,7 +29,7 @@ Taborda, R., J. Bielak (2014). Ground-Motion Simulation and Validation of the 20
 
 Taborda, R., J. Bielak (2013). Ground-Motion Simulation and Validation of the 2008 Chino Hills, California, Earthquake. _Bull. Seismol. Soc. Am._ **103**(1): 131-156, doi: [10.1785/0120110325](http://dx.doi.org/10.1785/0120110325).
 
-_Verification and Validation:_
+_Surface Topography:_
 
 Restrepo D., J. Bielak, R. Serrano, J. Gómez, J. Jaramillo (2016). Effects of Realistic Topography on the Ground Motion of the Colombian Andes -- A Case Study at the Aburrá Valley, Antioquia, _Geophys. J. Int._ **204**(3): 1801-1816, doi: [10.1093/gji/ggv556](http://dx.doi.org/10.1093/gji/ggv556).
 
